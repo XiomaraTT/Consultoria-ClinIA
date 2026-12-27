@@ -1162,6 +1162,37 @@
 .modal-actions-row { display: flex; gap: 8px; flex-wrap: wrap; }
 .modal-actions-row .btn { flex: 1; }
 
+/* ── Mobile Quick Search Dropdown Results ── */
+.mobile-search-box {
+  width: 100%;
+}
+
+.mobile-search-results {
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  top: calc(100% - 2px);
+  max-height: 52dvh;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-modal);
+  padding: 6px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  z-index: 80;
+}
+
+.mobile-search-meta {
+  font-size: 11px;
+  color: var(--text-muted);
+  padding: 2px 6px 4px;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
 @media (max-width: 960px) {
   .charts-grid { grid-template-columns: 1fr; }
   .rel-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }

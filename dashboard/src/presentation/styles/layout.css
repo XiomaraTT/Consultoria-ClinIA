@@ -233,6 +233,10 @@
   display: none;
 }
 
+.mobile-search-bar {
+  display: none;
+}
+
 .drawer-backdrop {
   position: fixed;
   inset: 0;
@@ -305,6 +309,16 @@
     display: inline-flex;
   }
 
+  .mobile-search-bar {
+    display: block;
+    position: relative;
+    padding: 8px 14px;
+    background: var(--bg-surface);
+    border-bottom: 1px solid var(--border);
+    flex-shrink: 0;
+    z-index: 35;
+  }
+
   .clinician-chip {
     display: none;
   }
@@ -325,13 +339,14 @@
     flex-shrink: 0;
   }
 
-  /* Transform Column 3 into a smooth slide-over drawer */
+  /* Transform Column 3 into a keyboard-safe slide-over drawer */
   .ehr-col-right {
     position: fixed;
     top: 0;
     right: 0;
     bottom: 0;
-    width: min(340px, 90vw);
+    height: 100dvh;
+    width: min(350px, 92vw);
     max-height: none;
     background: var(--bg-canvas);
     border-left: 1px solid var(--border);
@@ -340,11 +355,22 @@
     box-shadow: var(--shadow-modal);
     transform: translateX(105%);
     transition: transform 0.22s ease;
-    overflow: hidden;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
   }
 
   .ehr-col-right.is-drawer-open {
     transform: translateX(0);
+  }
+
+  .ehr-col-right .queue-feed {
+    min-height: 240px;
+  }
+
+  .ehr-col-right .search-input,
+  .mobile-search-bar .search-input {
+    font-size: 16px;
+    height: 38px;
   }
 
   .drawer-mobile-head {
@@ -363,7 +389,7 @@
   }
 }
 
-/* ── Mobile Phone (<= 680px): Fixed Bottom Navigation Bar + Stacked Filters ── */
+/* ── Mobile Phone (<= 680px): Fixed Bottom Navigation Bar + Clean Stacked Header ── */
 @media (max-width: 680px) {
   .ehr-shell {
     flex-direction: column;
@@ -422,19 +448,23 @@
   }
 
   .topbar {
-    padding: 10px 12px;
+    padding: 8px 12px;
     flex-wrap: wrap;
     gap: 8px;
   }
 
   .topbar-left {
-    width: 100%;
-    justify-content: space-between;
-    gap: 8px;
+    display: contents;
   }
 
   .topbar-logo {
     height: 28px;
+    order: 1;
+  }
+
+  .topbar-right {
+    order: 2;
+    margin-left: auto;
   }
 
   .topbar-divider {
@@ -452,12 +482,11 @@
   .topbar-filters .select-field {
     width: 100%;
     min-width: 0;
+    height: 34px;
   }
 
-  .topbar-right {
-    position: absolute;
-    top: 10px;
-    right: 12px;
+  .mobile-search-bar {
+    padding: 8px 12px;
   }
 
   .ehr-workspace,

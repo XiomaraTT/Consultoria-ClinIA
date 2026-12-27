@@ -105,6 +105,9 @@ function collectDomReferences() {
 
     qSearch: byId('q-search'),
     qSearchClr: byId('q-search-clr'),
+    mobileSearch: byId('mobile-q-search'),
+    mobileSearchClr: byId('mobile-q-search-clr'),
+    mobileResults: byId('mobile-search-results'),
     qSort: byId('q-sort'),
     stepPrev: byId('q-step-prev'),
     stepNext: byId('q-step-next'),

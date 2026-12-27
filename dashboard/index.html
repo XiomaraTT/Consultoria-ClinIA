@@ -81,6 +81,18 @@
         </div>
       </header>
 
+      <!-- Always-Visible Mobile Quick Search Bar (<= 960px) -->
+      <div class="mobile-search-bar" id="mobile-search-bar">
+        <div class="search-box mobile-search-box">
+          <span class="search-icon" aria-hidden="true">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          </span>
+          <input class="search-input" id="mobile-q-search" type="search" inputmode="search" autocomplete="off" placeholder="Buscar paciente (ej. PAT-0936, UCI, hospital)...">
+          <button type="button" class="search-clear" id="mobile-q-search-clr" aria-label="Limpiar búsqueda" hidden>&times;</button>
+        </div>
+        <div class="mobile-search-results" id="mobile-search-results" hidden></div>
+      </div>
+
       <!-- 3-Column EHR Workspace -->
       <main class="ehr-workspace" id="ehr-workspace">
         <!-- COLUMN 1: Patient Profile + Últimos Signos Vitales + Composición del Score -->

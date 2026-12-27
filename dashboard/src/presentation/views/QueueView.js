@@ -63,6 +63,38 @@ export class QueueView {
     this._el.qList.innerHTML = '';
     this._el.qList.appendChild(fragment);
     this._el.qList.scrollTop = 0;
+
+    this._renderMobileResults(paged, selectedPatientId);
+  }
+
+  _renderMobileResults(paged, selectedPatientId) {
+    if (!this._el.mobileResults || !this._el.mobileSearch) return;
+    const query = this._el.mobileSearch.value.trim();
+    if (!query) {
+      this._el.mobileResults.hidden = true;
+      return;
+    }
+
+    if (paged.items.length === 0) {
+      this._el.mobileResults.innerHTML =
+        '<div class="muted-empty" style="text-align:center;padding:12px;">Sin coincidencias para esa búsqueda.</div>';
+      this._el.mobileResults.hidden = false;
+      return;
+    }
+
+    const fragment = document.createDocumentFragment();
+    const meta = document.createElement('div');
+    meta.className = 'mobile-search-meta';
+    meta.textContent = `${paged.totalItems} resultado(s) — toca un paciente para abrir su expediente`;
+    fragment.appendChild(meta);
+
+    for (const sig of paged.items.slice(0, 8)) {
+      fragment.appendChild(this._createCompactCard(sig, sig.patient_id === selectedPatientId));
+    }
+
+    this._el.mobileResults.innerHTML = '';
+    this._el.mobileResults.appendChild(fragment);
+    this._el.mobileResults.hidden = false;
   }
 
   updateSelection(selectedPatientId) {
@@ -132,13 +164,78 @@ export class QueueView {
     this._el.qSearch?.addEventListener('input', (e) => {
       const value = e.target.value.trim();
       if (this._el.qSearchClr) this._el.qSearchClr.hidden = !value;
+      if (this._el.mobileSearch && this._el.mobileSearch.value !== e.target.value) {
+        this._el.mobileSearch.value = e.target.value;
+        if (this._el.mobileSearchClr) this._el.mobileSearchClr.hidden = !value;
+      }
       this._callbacks.onSearchChange(value);
     });
 
     this._el.qSearchClr?.addEventListener('click', () => {
       if (this._el.qSearch) this._el.qSearch.value = '';
-      this._el.qSearchClr.hidden = true;
+      if (this._el.qSearchClr) this._el.qSearchClr.hidden = true;
+      if (this._el.mobileSearch) this._el.mobileSearch.value = '';
+      if (this._el.mobileSearchClr) this._el.mobileSearchClr.hidden = true;
+      if (this._el.mobileResults) this._el.mobileResults.hidden = true;
       this._callbacks.onSearchChange('');
+    });
+
+    this._el.mobileSearch?.addEventListener('focus', () => {
+      if (this._el.mobileSearch.value.trim() && this._el.mobileResults) {
+        this._el.mobileResults.hidden = false;
+      }
+    });
+
+    this._el.mobileSearch?.addEventListener('input', (e) => {
+      const value = e.target.value.trim();
+      if (this._el.mobileSearchClr) this._el.mobileSearchClr.hidden = !value;
+      if (this._el.qSearch && this._el.qSearch.value !== e.target.value) {
+        this._el.qSearch.value = e.target.value;
+        if (this._el.qSearchClr) this._el.qSearchClr.hidden = !value;
+      }
+      this._callbacks.onSearchChange(value);
+    });
+
+    this._el.mobileSearch?.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') {
+        const firstCard = this._el.mobileResults?.querySelector('.feed-card');
+        if (firstCard?.dataset.patientId) {
+          e.preventDefault();
+          this._callbacks.onSelectPatient(firstCard.dataset.patientId);
+          if (this._el.mobileResults) this._el.mobileResults.hidden = true;
+          this._el.mobileSearch.blur();
+        }
+      } else if (e.key === 'Escape' && this._el.mobileResults) {
+        this._el.mobileResults.hidden = true;
+      }
+    });
+
+    this._el.mobileSearchClr?.addEventListener('click', () => {
+      if (this._el.mobileSearch) this._el.mobileSearch.value = '';
+      if (this._el.mobileSearchClr) this._el.mobileSearchClr.hidden = true;
+      if (this._el.mobileResults) this._el.mobileResults.hidden = true;
+      if (this._el.qSearch) this._el.qSearch.value = '';
+      if (this._el.qSearchClr) this._el.qSearchClr.hidden = true;
+      this._callbacks.onSearchChange('');
+    });
+
+    this._el.mobileResults?.addEventListener('click', (e) => {
+      const card = e.target.closest('.feed-card');
+      if (card?.dataset.patientId) {
+        this._callbacks.onSelectPatient(card.dataset.patientId);
+        this._el.mobileResults.hidden = true;
+        this._el.mobileSearch?.blur();
+      }
+    });
+
+    document.addEventListener('click', (e) => {
+      if (
+        this._el.mobileResults &&
+        !this._el.mobileResults.hidden &&
+        !e.target.closest('#mobile-search-bar')
+      ) {
+        this._el.mobileResults.hidden = true;
+      }
     });
 
     this._el.qSort?.addEventListener('change', (e) => {
