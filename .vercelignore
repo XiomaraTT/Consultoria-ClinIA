@@ -1,0 +1,12 @@
+# Excluir datasets crudos, kit de entrega y herramientas locales del deploy web en Vercel
+/01_RISA_DATA_V1_0-20260826T213512Z-1-001/
+/02_KIT_ENTREGA/
+/scripts/
+/src/
+/dashboard/serve.py
+/dashboard/data/healthsignal_db.json
+/ARCHITECTURE.md
+/README.md
+**/__pycache__/
+*.pyc
+/.git/

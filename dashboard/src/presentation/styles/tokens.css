@@ -1,0 +1,135 @@
+/* ==========================================================================
+   Design Tokens — Clean Clinical EHR (Nimbo-inspired) + Dark Mode Option
+   ========================================================================== */
+
+:root,
+[data-theme="light"] {
+  --bg-canvas: #F3F6F9;
+  --bg-surface: #FFFFFF;
+  --bg-card-header: #F7F9FB;
+  --bg-subtle: #F4F7FA;
+  --bg-hover: #F0F5F8;
+  --bg-selected: #ECFAF6;
+  --bg-input: #FFFFFF;
+  --bg-terminal: #1E293B;
+
+  /* Slim dark navigation rail */
+  --rail-bg: #23303E;
+  --rail-hover: rgba(255, 255, 255, 0.08);
+  --rail-icon: #8FA3B8;
+  --rail-icon-active: #FFFFFF;
+
+  /* Borders */
+  --border: #E2E8EE;
+  --border-subtle: #EDF1F5;
+  --border-strong: #CBD5E1;
+
+  /* Typography colors */
+  --text-primary: #2D3748;
+  --text-heading: #1A2433;
+  --text-secondary: #5A6B7C;
+  --text-muted: #8494A5;
+  --text-inverse: #FFFFFF;
+
+  /* Primary Mint-Teal Medical Accent (Nimbo signature) */
+  --accent: #2CC89F;
+  --accent-hover: #22B38D;
+  --accent-text: #16A07D;
+  --accent-soft: #E8F9F4;
+
+  /* Clinical Severity Semantics */
+  --sev-critical: #D94848;
+  --sev-critical-bg: #FDECEC;
+  --sev-critical-border: #F9D2D2;
+
+  --sev-high: #D97706;
+  --sev-high-bg: #FEF6E7;
+  --sev-high-border: #FBE4B8;
+
+  --sev-medium: #B48308;
+  --sev-medium-bg: #FEFBE8;
+  --sev-medium-border: #F6E9A8;
+
+  --sev-low: #2CC89F;
+  --sev-low-bg: #EAF9F4;
+  --sev-low-border: #BEEFE0;
+
+  --sev-info: #3B82F6;
+  --sev-info-bg: #EFF6FF;
+  --sev-info-border: #BFDBFE;
+
+  /* Vital Row Accent Icons */
+  --ico-temp: #2CC89F;
+  --ico-rr: #38BDF8;
+  --ico-spo2: #0EA5E9;
+  --ico-bp: #E11D48;
+  --ico-hr: #EC4899;
+  --ico-default: #6366F1;
+
+  /* Geometry & Elevation */
+  --radius-xs: 3px;
+  --radius-sm: 5px;
+  --radius-md: 6px;
+  --radius-lg: 10px;
+  --radius-full: 9999px;
+
+  --shadow-card: 0 1px 2px rgba(26, 36, 51, 0.04);
+  --shadow-modal: 0 20px 45px rgba(15, 23, 42, 0.18);
+
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+[data-theme="dark"] {
+  --bg-canvas: #0E1520;
+  --bg-surface: #151F2E;
+  --bg-card-header: #1A2638;
+  --bg-subtle: #1B2738;
+  --bg-hover: #213044;
+  --bg-selected: rgba(44, 200, 159, 0.12);
+  --bg-input: #111926;
+  --bg-terminal: #090F18;
+
+  --rail-bg: #0A1018;
+  --rail-hover: rgba(255, 255, 255, 0.08);
+  --rail-icon: #7B8FA6;
+  --rail-icon-active: #FFFFFF;
+
+  --border: #243347;
+  --border-subtle: #1D2A3C;
+  --border-strong: #364B66;
+
+  --text-primary: #E2E8F0;
+  --text-heading: #F8FAFC;
+  --text-secondary: #A6B6C9;
+  --text-muted: #7B8FA6;
+  --text-inverse: #0B111C;
+
+  --accent: #2CC89F;
+  --accent-hover: #3DD9B0;
+  --accent-text: #45DFB6;
+  --accent-soft: rgba(44, 200, 159, 0.14);
+
+  --sev-critical: #F87171;
+  --sev-critical-bg: rgba(248, 113, 113, 0.12);
+  --sev-critical-border: rgba(248, 113, 113, 0.28);
+
+  --sev-high: #FBBF24;
+  --sev-high-bg: rgba(251, 191, 36, 0.12);
+  --sev-high-border: rgba(251, 191, 36, 0.28);
+
+  --sev-medium: #EAB308;
+  --sev-medium-bg: rgba(234, 179, 8, 0.12);
+  --sev-medium-border: rgba(234, 179, 8, 0.28);
+
+  --sev-low: #34D399;
+  --sev-low-bg: rgba(52, 211, 153, 0.12);
+  --sev-low-border: rgba(52, 211, 153, 0.28);
+
+  --sev-info: #60A5FA;
+  --sev-info-bg: rgba(96, 165, 250, 0.14);
+  --sev-info-border: rgba(96, 165, 250, 0.28);
+
+  --shadow-card: 0 1px 3px rgba(0, 0, 0, 0.28);
+  --shadow-modal: 0 24px 56px rgba(0, 0, 0, 0.55);
+}

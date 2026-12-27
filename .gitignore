@@ -1,0 +1,17 @@
+# Dataset crudo RISA (>150 MB, excede el límite de 100 MB de GitHub)
+01_RISA_DATA_V1_0-20260826T213512Z-1-001/
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Vercel
+.vercel/
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+.env
+.env.*
