@@ -1167,3 +1167,83 @@
   .rel-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .clinical-row { grid-template-columns: 1fr; gap: 4px; }
 }
+
+@media (max-width: 680px) {
+  .ehr-card-head {
+    padding: 10px 12px;
+    flex-wrap: wrap;
+  }
+
+  .ehr-card-body {
+    padding: 12px;
+  }
+
+  .profile-card {
+    padding: 14px 12px;
+    gap: 12px;
+  }
+
+  .patient-avatar {
+    width: 48px;
+    height: 48px;
+  }
+
+  .vital-row-btn {
+    padding: 11px 12px;
+  }
+
+  .vital-detail {
+    padding: 10px 12px 12px;
+  }
+
+  .callout-top {
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .callout-score {
+    font-size: 20px;
+  }
+
+  .slider-row {
+    grid-template-columns: 1fr auto;
+    row-gap: 6px;
+  }
+
+  .slider-row input[type="range"] {
+    grid-column: 1 / -1;
+    order: 3;
+    height: 28px;
+  }
+
+  .actions-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .modal-backdrop {
+    padding: 10px;
+  }
+
+  .modal-dialog {
+    max-height: 92dvh;
+  }
+
+  .modal-header,
+  .modal-body,
+  .modal-footer {
+    padding: 12px 14px;
+  }
+
+  .form-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+
+  .modal-actions-row {
+    flex-direction: column;
+  }
+
+  .table-wrap {
+    -webkit-overflow-scrolling: touch;
+  }
+}

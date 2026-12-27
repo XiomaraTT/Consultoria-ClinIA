@@ -53,6 +53,10 @@ function collectDomReferences() {
     btnNewPat: byId('btn-new-pat'),
     btnReliability: byId('btn-reliability'),
     btnExport: byId('btn-export'),
+    btnMobileQueue: byId('btn-mobile-queue'),
+    btnCloseQueue: byId('btn-close-queue'),
+    queueDrawer: byId('queue-drawer'),
+    queueDrawerBackdrop: byId('queue-drawer-backdrop'),
 
     linkCharts: byId('link-open-charts'),
     linkEvidence: byId('link-open-evidence'),
@@ -197,17 +201,36 @@ function bootstrap() {
       onHospitalChange: (selectedHospital) => triageUseCase.updateFilters({ selectedHospital }),
       onSpecialtyChange: (selectedSpecialty) => triageUseCase.updateFilters({ selectedSpecialty }),
       onThemeToggle: () => store.setState({ theme: themeService.toggle() }, 'theme'),
-      onOpenNewPatient: () => modalController.open('newPatient'),
+      onOpenNewPatient: () => {
+        setQueueDrawerOpen(false);
+        modalController.open('newPatient');
+      },
       onOpenReliability: () => modalController.open('reliability'),
       onOpenValidator: () => modalController.open('validator'),
       onOpenConsoleTab: () => activateView('consola'),
     },
   });
 
+  // Mobile Triage Queue Drawer Controller
+  function setQueueDrawerOpen(open) {
+    dom.queueDrawer?.classList.toggle('is-drawer-open', open);
+    if (dom.queueDrawerBackdrop) dom.queueDrawerBackdrop.hidden = !open;
+  }
+
+  dom.btnMobileQueue?.addEventListener('click', () => setQueueDrawerOpen(true));
+  dom.btnCloseQueue?.addEventListener('click', () => setQueueDrawerOpen(false));
+  dom.queueDrawerBackdrop?.addEventListener('click', () => setQueueDrawerOpen(false));
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') setQueueDrawerOpen(false);
+  });
+
   const queueView = new QueueView({
     elements: dom,
     callbacks: {
-      onSelectPatient: (patientId) => triageUseCase.selectPatient(patientId),
+      onSelectPatient: (patientId) => {
+        triageUseCase.selectPatient(patientId);
+        setQueueDrawerOpen(false);
+      },
       onPriorityChange: (selectedPriority) => triageUseCase.updateFilters({ selectedPriority }),
       onSearchChange: (searchQuery) => triageUseCase.updateFilters({ searchQuery }),
       onSortChange: (sortBy) => triageUseCase.setSort(sortBy),

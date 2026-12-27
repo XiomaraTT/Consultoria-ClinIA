@@ -70,6 +70,10 @@
             <span class="topbar-metric"><strong id="kpi-conf">—</strong> confusores</span>
             <span class="topbar-metric"><strong id="kpi-evid">—</strong> evid./señal</span>
           </div>
+          <button type="button" class="btn btn-primary mobile-queue-btn" id="btn-mobile-queue" aria-label="Abrir cola de pacientes">
+            <svg class="ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
+            <span>Pacientes</span>
+          </button>
           <div class="clinician-chip">
             <span class="clinician-avatar" aria-hidden="true">IA</span>
             <span class="clinician-name">Equipo ClinIA</span>
@@ -271,8 +275,15 @@
           </div>
         </section>
 
+        <!-- Mobile Backdrop for Triage Drawer -->
+        <div class="drawer-backdrop" id="queue-drawer-backdrop" hidden></div>
+
         <!-- COLUMN 3: Mint-Teal Primary CTA + Compact Paginated Triage Queue -->
-        <aside class="ehr-col ehr-col-right" aria-label="Cola de triage de pacientes">
+        <aside class="ehr-col ehr-col-right" id="queue-drawer" aria-label="Cola de triage de pacientes">
+          <div class="drawer-mobile-head">
+            <span class="drawer-mobile-title">Cola de Triage</span>
+            <button type="button" class="modal-close" id="btn-close-queue" aria-label="Cerrar cola">&times;</button>
+          </div>
           <button type="button" class="cta-primary" id="btn-new-pat">Ingresar nuevo paciente</button>
 
           <div class="queue-filter-box">

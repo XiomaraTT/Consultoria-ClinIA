@@ -1,15 +1,16 @@
 /* ==========================================================================
-   Application Layout — Dark Left Icon Rail + White Topbar + 3-Column EHR Grid
+   Application Layout — Responsive 3-Col Desktop / 2-Col Tablet / Mobile App Shell
    ========================================================================== */
 
 .ehr-shell {
   display: flex;
   height: 100vh;
+  height: 100dvh;
   width: 100%;
   overflow: hidden;
 }
 
-/* ── Slim Dark Navigation Rail (56px) ── */
+/* ── Slim Dark Navigation Rail (56px desktop, bottom bar on mobile) ── */
 .nav-rail {
   width: 56px;
   background: var(--rail-bg);
@@ -17,7 +18,7 @@
   flex-direction: column;
   align-items: center;
   flex-shrink: 0;
-  z-index: 20;
+  z-index: 40;
 }
 
 .rail-brand {
@@ -96,16 +97,17 @@
   overflow: hidden;
 }
 
-/* ── Clean White Topbar (52px) ── */
+/* ── Clean White Topbar (52px desktop, wraps gracefully on mobile) ── */
 .topbar {
-  height: 52px;
-  padding: 0 22px;
+  position: relative;
+  min-height: 52px;
+  padding: 6px 20px;
   background: var(--bg-surface);
   border-bottom: 1px solid var(--border);
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 16px;
+  gap: 12px;
   flex-shrink: 0;
 }
 
@@ -114,6 +116,7 @@
   align-items: center;
   gap: 12px;
   min-width: 0;
+  flex-wrap: wrap;
 }
 
 .topbar-title {
@@ -147,12 +150,13 @@
   display: flex;
   align-items: center;
   gap: 8px;
+  min-width: 0;
 }
 
 .topbar-right {
   display: flex;
   align-items: center;
-  gap: 16px;
+  gap: 12px;
   flex-shrink: 0;
 }
 
@@ -169,11 +173,15 @@
   font-weight: 600;
 }
 
+.mobile-queue-btn {
+  display: none;
+}
+
 .clinician-chip {
   display: flex;
   align-items: center;
   gap: 8px;
-  padding-left: 14px;
+  padding-left: 12px;
   border-left: 1px solid var(--border);
 }
 
@@ -204,7 +212,7 @@
   display: grid;
   grid-template-columns: 292px minmax(0, 1fr) 316px;
   gap: 18px;
-  padding: 18px 20px;
+  padding: 16px 20px;
   overflow: hidden;
 }
 
@@ -221,6 +229,18 @@
   overflow: hidden;
 }
 
+.drawer-mobile-head {
+  display: none;
+}
+
+.drawer-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.45);
+  backdrop-filter: blur(2px);
+  z-index: 90;
+}
+
 /* Secondary view span (Graficos / Evidencia / Simulador occupy cols 1+2 cleanly) */
 .ehr-workspace.is-wide-center {
   grid-template-columns: minmax(0, 1fr) 316px;
@@ -230,37 +250,218 @@
   display: none;
 }
 
-/* ── Responsive ── */
-@media (max-width: 1200px) {
-  .ehr-workspace {
-    grid-template-columns: 260px minmax(0, 1fr) 280px;
-    gap: 14px;
-    padding: 14px;
-  }
+/* ── Large Laptop (<= 1320px): hide secondary metrics strip to keep topbar crisp ── */
+@media (max-width: 1320px) {
   .topbar-metrics {
     display: none;
   }
 }
 
+/* ── Compact Desktop / Landscape Tablet (<= 1120px): 2 balanced columns ── */
+@media (max-width: 1120px) {
+  .ehr-workspace {
+    grid-template-columns: minmax(0, 1fr) 290px;
+    grid-template-rows: auto 1fr;
+    gap: 14px;
+    padding: 14px;
+    overflow-y: auto;
+  }
+
+  .ehr-col-left {
+    grid-column: 1;
+    grid-row: 1;
+    overflow: visible;
+    padding-right: 0;
+  }
+
+  .ehr-col-center {
+    grid-column: 1;
+    grid-row: 2;
+    overflow: visible;
+    padding-right: 0;
+  }
+
+  .ehr-col-right {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+    position: sticky;
+    top: 0;
+    max-height: calc(100dvh - 82px);
+  }
+
+  .ehr-workspace.is-wide-center {
+    grid-template-columns: minmax(0, 1fr) 290px;
+    grid-template-rows: 1fr;
+  }
+
+  .ehr-workspace.is-wide-center .ehr-col-center {
+    grid-row: 1;
+  }
+}
+
+/* ── Tablet Portrait & Mobile (<= 960px): Slide-Over Queue Drawer + Single-Column Chart ── */
 @media (max-width: 960px) {
-  html,
-  body {
-    overflow: auto;
+  .mobile-queue-btn {
+    display: inline-flex;
   }
-  .ehr-shell {
-    height: auto;
-    min-height: 100vh;
+
+  .clinician-chip {
+    display: none;
   }
+
   .ehr-workspace,
   .ehr-workspace.is-wide-center {
-    grid-template-columns: 1fr;
-    overflow: visible;
+    display: flex;
+    flex-direction: column;
+    overflow-y: auto;
+    padding: 12px 14px 20px;
+    gap: 12px;
   }
-  .ehr-col,
+
+  .ehr-col-left,
+  .ehr-col-center {
+    overflow: visible;
+    padding-right: 0;
+    flex-shrink: 0;
+  }
+
+  /* Transform Column 3 into a smooth slide-over drawer */
   .ehr-col-right {
-    overflow: visible;
+    position: fixed;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    width: min(340px, 90vw);
+    max-height: none;
+    background: var(--bg-canvas);
+    border-left: 1px solid var(--border);
+    padding: 14px;
+    z-index: 100;
+    box-shadow: var(--shadow-modal);
+    transform: translateX(105%);
+    transition: transform 0.22s ease;
+    overflow: hidden;
   }
-  .queue-feed {
-    max-height: 420px;
+
+  .ehr-col-right.is-drawer-open {
+    transform: translateX(0);
+  }
+
+  .drawer-mobile-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-bottom: 6px;
+    border-bottom: 1px solid var(--border);
+    flex-shrink: 0;
+  }
+
+  .drawer-mobile-title {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--text-heading);
+  }
+}
+
+/* ── Mobile Phone (<= 680px): Fixed Bottom Navigation Bar + Stacked Filters ── */
+@media (max-width: 680px) {
+  .ehr-shell {
+    flex-direction: column;
+  }
+
+  .nav-rail {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    width: 100%;
+    height: 54px;
+    flex-direction: row;
+    justify-content: space-between;
+    padding: 0 8px;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    z-index: 60;
+  }
+
+  .rail-brand {
+    display: none;
+  }
+
+  .rail-nav {
+    flex-direction: row;
+    justify-content: space-around;
+    padding: 0;
+    gap: 2px;
+  }
+
+  .rail-footer {
+    width: auto;
+    flex-direction: row;
+    padding: 0 0 0 6px;
+    border-top: none;
+    border-left: 1px solid rgba(255, 255, 255, 0.1);
+  }
+
+  .rail-btn {
+    width: 42px;
+    height: 42px;
+  }
+
+  .rail-btn.is-active::before {
+    left: 8px;
+    right: 8px;
+    top: auto;
+    bottom: -6px;
+    width: auto;
+    height: 3px;
+    border-radius: 2px 2px 0 0;
+  }
+
+  .ehr-main {
+    padding-bottom: 54px;
+  }
+
+  .topbar {
+    padding: 10px 12px;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .topbar-left {
+    width: 100%;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  .topbar-logo {
+    height: 28px;
+  }
+
+  .topbar-divider {
+    display: none;
+  }
+
+  .topbar-filters {
+    width: 100%;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+    order: 3;
+  }
+
+  .topbar-filters .select-field {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .topbar-right {
+    position: absolute;
+    top: 10px;
+    right: 12px;
+  }
+
+  .ehr-workspace,
+  .ehr-workspace.is-wide-center {
+    padding: 10px 10px 24px;
   }
 }
